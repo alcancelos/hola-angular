@@ -1,0 +1,60 @@
+<h2>Contacto</h2>
+
+<form [formRoot]="formulario">
+  <label>
+    Nombre
+    <input [formField]="formulario.nombre" />
+  </label>
+  @if (formulario.nombre().touched()) {
+    @for (error of formulario.nombre().errors(); track error.kind) {
+      <p class="error">{{ error.message }}</p>
+    }
+  }
+
+  <label>
+    Email
+    <input type="email" [formField]="formulario.email" />
+  </label>
+  @if (formulario.email().touched()) {
+    @for (error of formulario.email().errors(); track error.kind) {
+      <p class="error">{{ error.message }}</p>
+    }
+  }
+
+  <label>
+    Motivo
+    <select [formField]="formulario.motivo">
+      <option value="duda">Una duda</option>
+      <option value="sugerencia">Una sugerencia</option>
+      <option value="otro">Otro</option>
+    </select>
+  </label>
+
+  <label>
+    Mensaje
+    <textarea rows="4" [formField]="formulario.texto"></textarea>
+  </label>
+  @if (formulario.texto().touched()) {
+    @for (error of formulario.texto().errors(); track error.kind) {
+      <p class="error">{{ error.message }}</p>
+    }
+  }
+
+  <label class="casilla">
+    <input type="checkbox" [formField]="formulario.acepto" />
+    Acepto las condiciones
+  </label>
+  @if (formulario.acepto().touched()) {
+    @for (error of formulario.acepto().errors(); track error.kind) {
+      <p class="error">{{ error.message }}</p>
+    }
+  }
+
+  <button type="submit">Enviar</button>
+</form>
+
+@if (enviado(); as m) {
+  <p class="ok">¡Gracias, {{ m.nombre }}! Hemos recibido tu mensaje.</p>
+}
+
+<pre>{{ mensaje() | json }}</pre>

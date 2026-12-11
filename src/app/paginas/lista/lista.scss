@@ -1,0 +1,14 @@
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  app-saludo {
+    flex: 1;            // la tarjeta ocupa todo el ancho que queda
+  }
+}
+
+.destacado {
+  font-weight: bold;
+  color: green;
+}

@@ -1,0 +1,22 @@
+li {
+  margin: 0.25rem 0;
+}
+
+// Un botón con aspecto de enlace
+.enlace {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #551a8b;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ok {
+  color: green;
+}
+
+.error {
+  color: #c3002f;
+}

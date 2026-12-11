@@ -1,0 +1,5 @@
+<div class="tarjeta">
+  <p>¡Hola, <a [routerLink]="['/persona', nombre()]">{{ nombre() }}</a>!</p>
+  <small>Persona {{ posicion() }} de {{ nombres.total() }}</small>
+  <button (click)="responder()">Responder</button>
+</div>

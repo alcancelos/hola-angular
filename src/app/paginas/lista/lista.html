@@ -1,0 +1,24 @@
+<p>Hoy es {{ hoy | date: 'fullDate' }}</p>
+
+<input #campo placeholder="Escribe un nombre" (keyup.enter)="nombres.agregar(campo.value); campo.value = ''" />
+<button (click)="nombres.agregar(campo.value); campo.value = ''">Añadir</button>
+
+<p>
+  <input placeholder="🔍 Buscar…" [value]="filtro()" (input)="filtro.set($any($event.target).value)" />
+  Mostrando {{ filtrados().length }} de {{ nombres.total() }}
+</p>
+
+@for (nombre of filtrados(); track nombre) {
+  <div class="fila">
+    <app-saludo [nombre]="nombre" (respondido)="ultimo.set($event)" />
+    <button (click)="nombres.quitar(nombre)" [attr.aria-label]="'Quitar a ' + nombre">✕</button>
+  </div>
+} @empty {
+  @if (nombres.total() === 0) {
+    <p>No hay nadie a quien saludar. ¡Añade un nombre!</p>
+  } @else {
+    <p>Nadie coincide con «{{ filtro() }}».</p>
+  }
+}
+
+<p [class.destacado]="ultimo() !== 'nadie'">Último en responder: {{ ultimo() | uppercase }}</p>

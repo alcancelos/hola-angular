@@ -1,0 +1,9 @@
+@if (posicion() > 0) {
+  <h2>{{ nombre() }}</h2>
+  <p>Es la persona {{ posicion() }} de {{ nombres.total() }} de tu lista.</p>
+  <button (click)="quitar()">Quitar de la lista</button>
+} @else {
+  <p>«{{ nombre() }}» no está en tu lista.</p>
+}
+
+<p><a routerLink="/">← Volver a la lista</a></p>

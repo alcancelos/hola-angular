@@ -1,0 +1,36 @@
+<h2>Personas de ejemplo</h2>
+<p>Datos de <a href="https://jsonplaceholder.typicode.com">JSONPlaceholder</a>, una API pública de pruebas.</p>
+
+@if (usuarios.isLoading()) {
+  <p>Cargando…</p>
+} @else if (usuarios.error()) {
+  <p class="error">No se han podido cargar las personas.</p>
+  <button (click)="usuarios.reload()">Reintentar</button>
+} @else {
+  <ul>
+    @for (u of usuarios.value(); track u.id) {
+      <li>
+        <button class="enlace" (click)="seleccionado.set(u)">{{ u.name }}</button>
+        · {{ u.address.city }}
+        @if (nombres.posicion(u.name) > 0) {
+          <span class="ok">✔ En tu lista</span>
+        } @else {
+          <button (click)="nombres.agregar(u.name)">Añadir a mi lista</button>
+        }
+      </li>
+    }
+  </ul>
+}
+
+@if (seleccionado(); as u) {
+  <h3>Publicaciones de {{ u.name }}</h3>
+  @if (publicaciones.isLoading()) {
+    <p>Cargando…</p>
+  } @else if (publicaciones.hasValue()) {
+    <ol>
+      @for (p of publicaciones.value(); track p.id) {
+        <li>{{ p.title }}</li>
+      }
+    </ol>
+  }
+}

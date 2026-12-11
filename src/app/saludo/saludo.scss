@@ -1,0 +1,14 @@
+:host {
+  display: block;              // :host es la propia etiqueta <app-saludo>
+}
+
+.tarjeta {
+  margin: 0.5rem 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+p {
+  color: #c3002f;              // solo los <p> de Saludo serán rojos
+}

@@ -1,0 +1,28 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 400px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.casilla {
+  flex-direction: row;
+  align-items: center;
+}
+
+.error {
+  margin: 0;
+  color: #c3002f;
+  font-size: 0.9rem;
+}
+
+.ok {
+  color: green;
+  font-weight: bold;
+}
